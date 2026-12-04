@@ -36,4 +36,13 @@ sync --all --delete-missing >/dev/null
 [[ -f "$tmp_dir/home/skills/extra-skill/SKILL.md" ]]
 [[ -f "$tmp_dir/home/skills/tdd/SKILL.md" ]]
 
-echo "extra manifest sync keeps both repositories' skills"
+HOME="$tmp_dir/home" \
+  CODEX_HOME="$tmp_dir/home" \
+  AGENT_SKILLS_SYNC_TARGETS=codex \
+  AGENT_SKILLS_EXCLUDE_RELEASE_GROUPS=demo \
+  AGENT_SKILLS_EXTRA_MANIFESTS="$private_root/skills_manifest.yaml" \
+  "$repo_root/scripts/sync_skills.sh" --all >/dev/null
+[[ ! -e "$tmp_dir/home/skills/extra-skill" ]]
+[[ -f "$tmp_dir/home/skills/tdd/SKILL.md" ]]
+
+echo "extra manifest sync keeps both repositories' skills and removes excluded groups"
