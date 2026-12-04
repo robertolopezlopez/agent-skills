@@ -273,7 +273,7 @@ sync_to_destination() {
       while IFS= read -r excluded_name; do
         [[ -n "$excluded_name" ]] || continue
         run_or_print rm -rf "$dest_root/$excluded_name"
-      done < <("$manifest_reader" list-excluded-skill-names "${manifest_filter_args[@]}")
+      done < <("$manifest_reader" list-excluded-skill-names "${manifest_args[@]}" "${manifest_filter_args[@]}")
     fi
   fi
 

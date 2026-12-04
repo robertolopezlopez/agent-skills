@@ -120,6 +120,15 @@ skills:
     release_group: core
     companion_skills:
       - latex-to-pdf
+  - name: cv-tailor-cleanup
+    path: skills/core/cv-tailor-cleanup
+    status: experimental
+    type: core
+    repo_scope: generic
+    release_group: core
+    companion_skills:
+      - cv-tailor
+      - latex-to-pdf
   - name: latex-to-pdf
     path: skills/core/latex-to-pdf
     status: stable
