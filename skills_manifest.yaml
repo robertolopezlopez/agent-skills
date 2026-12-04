@@ -181,6 +181,16 @@ skills:
       - tdd
       - gitlab
       - circleci
+  - name: go-contributor
+    path: skills/core/go-contributor
+    status: experimental
+    type: core
+    repo_scope: generic
+    release_group: core
+    companion_skills:
+      - tdd
+      - repository-technical-analysis
+      - diagnose
   - name: python-fastapi-contributor
     path: skills/core/python-fastapi-contributor
     status: stable
