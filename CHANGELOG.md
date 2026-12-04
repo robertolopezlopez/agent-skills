@@ -23,9 +23,13 @@ Use commit history for routine wording, cleanup, and implementation-only changes
 
 ### Changed
 
+- **`job-search-parallel`** — require portal hunters to fall back to public newest feeds or listing pages when no CLI or API exists, and record every source as covered, partial or blocked in the run artifact. A missing "newest" API is no longer a silent skip.
+
 - **`job-search-parallel`** — discover recently funded companies via FinSMEs, delegate careers-page and LinkedIn searches with a shared hunter prompt and a 20-company run budget, and select candidates before detail fetches. Retain profile scoring, company leads, and access gaps.
 
 - **Issue-led technical analysis** — inspect attached PRs/MRs, their diffs, reviews, and checks; compare fixes with the analyzed checkout and record lookup gaps in both generic and CLI investigations.
+
+- **`cv-tailor-cleanup`** — audit a `cv-tailor` CV read-only, rank sections, bullets, skills and projects to cut or summarize with evidence cost, and apply only the user's numbered selection through the `cv-tailor` writer.
 
 - **`cv-tailor`** — tailor source-grounded CVs in the candidate's voice, build and inspect PDFs, and provide patches when repository writes are blocked. Read a `STYLE.md` beside the base CV for voice rules, banned patterns and exemplars; an optional `scripts/style-metrics.py` drift report is advisory, never a gate.
 
