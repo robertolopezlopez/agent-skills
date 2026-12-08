@@ -17,6 +17,7 @@ Job searches, cover letters, submissions or application tracking, unless separat
 
 - Use the supplied posting and base CV.
 - Resolve the base CV path from `CV_BASE_PATH`. If it is unset or empty, stop and tell the user to set it.
+- Resolve the tracker and archive paths from the CV repository's `AGENTS.md` or the user. Ask when neither names them.
 - Read the repository guidance and build command. Follow available candidate-profile pointers.
 - When a `STYLE.md` sits beside the base CV, read it. It holds voice rules, banned patterns and a few exemplars in the candidate's own words.
 - `STYLE.md` and the base CV are the style source of truth. Numbers in it describe past drafts, not targets.
@@ -64,7 +65,12 @@ Invoking this skill authorizes two subagents for the tailoring loop. If the runt
    - Copy the intensity word into the intensity column.
    - Cache the posting text in the run artifact. Later rounds and reviews never refetch.
    - Report unresolved location, language or pay conditions separately.
-2. **Write.** Hand the brief and the requirement matrix to the writer.
+2. **Check for duplicates.** After the fetch, before editing, search the application tracker and the CV archive for the same company and job title.
+   - Match on the employer's own name from the requisition, not the aggregator's label.
+   - Normalize before matching: case, legal suffixes (`Ltd`, `Inc`, `GmbH`), seniority variants (`Senior`/`Sr`, `Lead`/`Principal`) and parentheticals.
+   - On a hit, report the existing CV path, its date and the tracker row. Continue only as a revision of that posting; never build a second copy.
+   - On no hit, continue to the write.
+3. **Write.** Hand the brief and the requirement matrix to the writer.
    - On its first turn, the writer fills the evidence column per row: CV or profile evidence with location, or `gap: none` when unsupported. It then writes from the filled matrix.
    - Compare the filled matrix with the must-haves. Two or more required named tools or platforms at evidence level `none` means stop. Report the role as a stretch and edit no CV.
    - Later rounds and revisions of the same posting reuse the matrix. Only changed rows move.
@@ -73,7 +79,7 @@ Invoking this skill authorizes two subagents for the tailoring loop. If the runt
    - **Lead with the measured result.** When the profile records a measured outcome, the bullet opens with it, then the mechanism. Example: "Cut provisioning from 6-8 hours to 1-2 hours by replacing the sequential pipeline with a concurrent one", not a tool list followed by the result. Never invent, round, extrapolate or pad a metric. Without a measurement, lead with the concrete deliverable and leave the bullet unquantified. A result behind a technology list reads as ownership without impact.
    - **Keep the candidate's voice.** Match the original and user corrections: short sentences, plain verbs, concrete work. Cut promotion, buzzwords, keyword stuffing, repetition and em dashes. With `STYLE.md`, follow its rules and reuse three or four exemplars as register anchors. Treat its figures as description; never add or pad a metric to match a habit. Review changed prose in `git diff` against the original, including profile and skills. Leave unrelated wording alone.
    - **Control scope.** Inspect Git status. When a branch is requested, create and check it out from the requested base before editing. Stop dependent writes if switching fails. Preserve stashes and unrelated changes. Change only requested CV variants. Keep role-specific edits separate from the shared base. Do not submit, update application status, commit, push or copy elsewhere unless requested.
-3. **Review.** Give the reviewer the draft, cached posting, brief and diff. The first pass covers the whole draft. It checks coverage of every required item, with evidence or a declared gap. It also checks unsupported claims, chronology, voice, page budget, residual low-value content, and section fit. Section fit covers which sections to keep, cut or summarize, and the ordering that serves the required items.
+4. **Review.** Give the reviewer the draft, cached posting, brief and diff. The first pass covers the whole draft. It checks coverage of every required item, with evidence or a declared gap. It also checks unsupported claims, chronology, voice, page budget, residual low-value content, and section fit. Section fit covers which sections to keep, cut or summarize, and the ordering that serves the required items.
    - When the CV repository ships a style-metrics helper script, run it on the draft. Banned-pattern hits and sentence-length drift are nits. Report them once and never block, because a role may justify stepping outside the corpus.
    - The reviewer verifies the writer's matrix against the sources before judging. Every evidence cell must be traceable. Every `none` must be genuinely absent. The verified matrix stays in the run artifact.
    - The reviewer re-extracts the requirement list from the cached posting and diffs it against the matrix.
@@ -83,12 +89,12 @@ Invoking this skill authorizes two subagents for the tailoring loop. If the runt
    - An evidence cell that names work the profile records with a measured outcome, drafted without that outcome, is a blocker. So is any bullet with a metric the profile does not support.
    - The reviewer returns `pass` or numbered blockers for the writer. Nits are reported once, separately, and do not block.
    - A cut or summary must keep chronology and any evidence another section does not carry.
-4. **Iterate.** Return the feedback to the same writer. It addresses every item and reports what changed.
+5. **Iterate.** Return the feedback to the same writer. It addresses every item and reports what changed.
    - Later rounds re-review only the hunks changed since the last review, plus the coverage table. The global checks ran in round 1.
    - Repeat until the reviewer returns `pass`.
    - Cap the loop at four rounds. Then stop and report the unresolved items instead of letting the writer churn.
    - Nits the writer applies after `pass` get one confirmation review of those hunks. Skipped nits stay out.
-5. **Build.** Check contacts, dates and keywords in the source before building. The build then validates layout only.
+6. **Build.** Check contacts, dates and keywords in the source before building. The build then validates layout only.
    - Delegate the build to `latex-to-pdf`.
    - Resolve `AGENTS.md`, `README`, `Makefile`, `latexmkrc` and engine directives from the CV repository or an equivalent one, not from the directory the agent runs in.
    - Pass the source path and the repo's documented command when one exists. Do not restate engine or font setup here.
@@ -99,6 +105,7 @@ Invoking this skill authorizes two subagents for the tailoring loop. If the runt
 ## Validation
 
 - Read the reviewer's coverage table for claim tracing.
+- The duplicate check ran after the fetch and before any edit. A hit cites the existing CV path and tracker row.
 - For requested live GitHub metrics, count authored merged PRs and distinct repositories over a stated period. Check pagination and completeness.
 - Record counted numbers with their date in the run artifact. Reuse them within ~7 days instead of recounting.
 - Do not re-research established facts without a reason.
