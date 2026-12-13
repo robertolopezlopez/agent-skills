@@ -108,15 +108,15 @@ Each job entry carries both fields verbatim: `salary_posted` (posting's own text
 
 ### 4. Combine (lead, sole writer)
 
-Compute the overall score with the weighting and bands recorded in the work definition (read from the fit framework at slice time), apply FAIL vetoes, apply the named-stack rule when two or more required tools or platforms named in the posting are absent from the profile (force the band to Good Fit or lower, capped at the framework's Good Fit ceiling, and record the missing names plus `cap_reason` in the ranked row and JSON; absent names never average out against strengths), add urgency markers for deadlines within 7 days, and run the expiry sweep over ranked entries that could enter the top-N or the closing-soon band, dropping newly expired ones (older entries only when they re-enter consideration). Run 3b salary estimation for missing salaries, build the 4b overviews, write only new postings to the seen-jobs store with canonical keys from the checkout key helper, then write `ranked-shortlist.md`: rank the full eligible pool — newly scored plus the 2a carry set re-confirmed open in 2c, excluding applied, discarded, expired and unreachable — top-N by overall score, with the ranked table (salary_posted vs salary_estimated columns), new top matches, excluded with reasons, closing soon, deferred beyond the run cap, and the suggested next apply pick. Applied or expired postings never enter the top list. Write `ranked-shortlist.json` from the same pool in the same run directory; both files describe one ranking. Record every hunter coverage gap (source, query, window, status, reason, missed_window) in a `Coverage gaps` section of the markdown and as a top-level `coverage` array in the JSON; state the partial run in chat. Present the shortlist in chat; the user picks one posting for the standard apply workflow.
+Compute the overall score with the weighting and bands recorded in the work definition (read from the fit framework at slice time), apply FAIL vetoes, apply the named-stack rule when two or more required tools or platforms named in the posting are absent from the profile (force the band to Good Fit or lower, capped at the framework's Good Fit ceiling, and record the missing names plus `cap_reason` in the ranked row and JSON; absent names never average out against strengths), add urgency markers for deadlines within 7 days, and run the expiry sweep over ranked entries that could enter the top-N or the closing-soon band, dropping newly expired ones (older entries only when they re-enter consideration). Run 3b salary estimation for missing salaries, build the 4b overviews, write only new postings to the seen-jobs store with canonical keys from the checkout key helper, then write `ranked-shortlist.md` over the full eligible pool — newly scored plus the 2a carry set re-confirmed open in 2c, excluding applied, discarded, expired and unreachable — top-N by overall score, following the template in Outputs. Applied or expired postings never enter the top list. Write `ranked-shortlist.json` from the same pool in the same run directory; both files describe one ranking. Record every hunter coverage gap (source, query, window, status, reason, missed_window) in a `Coverage gaps` section of the markdown and as a top-level `coverage` array in the JSON; state the partial run in chat. Present the shortlist in chat; the user picks one posting for the standard apply workflow.
 
 ### 4b. Top-N role overviews (lead, in-thread)
 
-After ranking, add one short overview block per top-N role (default top 5, or the configured shortlist size) to the ranked shortlist artifact. Sources are evidence already in hand: fetched posting text, verifier strengths and gaps, and company pages or coverage already collected this run. For a company with no such evidence, run one lightweight lookup of its site or careers page, one per unique company, deduplicated across roles and issued in one parallel round; a blocked or empty lookup marks the field `unknown` and never blocks the artifact. Never invent company facts, stack details or architecture.
+After ranking, add one short overview block per top-N role (default top 5, or the configured shortlist size) to `ranked-shortlist.md`. Sources are evidence already in hand: fetched posting text, verifier strengths and gaps, and company pages or coverage already collected this run. For a company with no such evidence, run one lightweight lookup of its site or careers page, one per unique company, deduplicated across roles and issued in one parallel round; a blocked or empty lookup marks the field `unknown` and never blocks the artifact. Never invent company facts, stack details or architecture.
 
-Each block is 5-8 bullets, no prose paragraphs, and ends the ranked table section. Head the block with the live role link (the canonical posting URL from the ranked table), title and company:
+Each block is 5-8 bullets, no prose paragraphs, and heads with rank, company and role title:
 
-- **Live role**: posting URL, plus company careers link when it is a different, resolving page.
+- **Live role**: posting URL, plus company careers link when different and resolving.
 - **Company business**: what it sells, market and customer type, size or stage when stated.
 - **Tech and architecture**: stack, platform, product or system architecture, engineering practices — only when the posting or company pages state them.
 - **My fit**: overall score and fit band, one line on why.
@@ -124,7 +124,7 @@ Each block is 5-8 bullets, no prose paragraphs, and ends the ranked table sectio
 - **My weak points**: 2-3 gaps, missing requirements or drain factors, with unknown requirements flagged.
 - **Other relevant info**: salary posted vs estimated, remote or hybrid terms, funding, deadline or urgency, red flags.
 
-Place labeled fields inside each block; link the company source when a claim comes from a company page rather than the posting.
+Place labeled fields inside each block; link the company source when a claim comes from a company page rather than the posting. Unknown fields stay `unknown`.
 
 For funding-led runs, include company coverage and a separate company-leads section in the run artifact: relevant companies without matching openings, checked date, funding/careers source URLs, status, and reason to revisit. Keep blocked or partial searches visible; company leads are not scored jobs or entries in the seen-jobs store. No scheduled monitoring is implied.
 
@@ -158,11 +158,41 @@ Subagents share no memory: pass rubric plus slice text verbatim and absolute SKI
 
 ## Outputs / Artifacts
 
-Ranked shortlist in chat plus one artifact per run under the resolved $ARTIFACTS run directory: work definition (slices plus rubric), hunters-merged JSON, verifier scores, final ranked list (`ranked-shortlist.md`) with one overview block per top-N role, and the same ranking as `ranked-shortlist.json`. The checkout seen-jobs store and tracker remain the system of record; the artifact is the run report.
+Ranked shortlist in chat plus one run directory under the resolved $ARTIFACTS root. Files:
+
+- `work-definition.md` — slices, rubric, scoring weights and fit bands read from the fit framework at slice time.
+- `merged-pool.json` — deduped hunter hits plus the 2a carry set.
+- `verifier-scores.json` — per-posting scores and `requirement_rows`.
+- `ranked-shortlist.md` — human report: ranked table, Top-N overviews, excluded, closing soon, deferred, coverage gaps.
+- `ranked-shortlist.json` — carry-over contract over the same pool.
+
+The checkout seen-jobs store and tracker remain the system of record; the artifact is the run report.
 
 `ranked-shortlist.json` is the carry-over contract: `{run_id, generated_at, checkout_head, coverage[], ranked[], excluded[], closing_soon[], deferred[]}`, each job with `url, title, company, portal, posted_date, deadline, overall_score, fit_band, verdict, status, salary_posted, salary_estimated, strengths, gaps, carried_over, carried_from, posting_hash, requirement_rows, cap_reason`. Each `coverage` entry is `{source, query, window, status, reason, missed_window}`. `status` is `open`, `expired`, `unreachable` or `discarded`; excluded entries also carry `reason` and the tracker status when it caused the drop. Keep field names stable across runs; the next run reads this file in 2a.
 
 A posting enters apply or CV work only with a requirement table built from raw posting text in this run, or a carried table whose `posting_hash` still matches the live posting. A table that contradicts the archived score blocks the posting and forces a re-score; CV work never inherits an unverified score.
+
+### ranked-shortlist.md template
+
+```markdown
+# Ranked shortlist — <YYYY-MM-DD>
+
+Run summary: profile, window, checkout HEAD, hunters, merged (new/carried), verified, K.
+
+## Ranked
+| # | Score | Band | Company | Role | Pay | Deadline | Source |
+|---|---|---|---|---|---|---|---|
+
+## Top-N overviews
+<one block per top-N role, format in 4b>
+
+## Excluded
+## Closing soon
+## Deferred beyond the run cap
+## Coverage gaps
+```
+
+Fill the ranked table from the same pool as the JSON, ordered by overall score.
 
 ## Companion Skills
 
