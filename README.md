@@ -1,3 +1,5 @@
+[![Makefile CI](https://github.com/robertolopezlopez/agent-skills/actions/workflows/makefile.yml/badge.svg?branch=main)](https://github.com/robertolopezlopez/agent-skills/actions/workflows/makefile.yml)
+
 # Agent Skills
 
 Custom agent skills tracked in git. They install to **Codex** (`~/.codex/skills`), **Cursor** (`~/.cursor/skills` for personal agent skills), and **OpenCode** (`~/.config/opencode/skills`) via `scripts/sync_skills.sh` unless you limit targets with flags or `AGENT_SKILLS_SYNC_TARGETS`.
