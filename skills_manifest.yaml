@@ -191,6 +191,15 @@ skills:
       - tdd
       - repository-technical-analysis
       - diagnose
+  - name: python-contributor
+    path: skills/core/python-contributor
+    status: stable
+    type: core
+    repo_scope: generic
+    release_group: core
+    companion_skills:
+      - tdd
+      - repository-technical-analysis
   - name: python-fastapi-contributor
     path: skills/core/python-fastapi-contributor
     status: stable
@@ -198,6 +207,7 @@ skills:
     repo_scope: generic
     release_group: core
     companion_skills:
+      - python-contributor
       - repository-technical-analysis
   - name: tdd
     path: skills/core/tdd
@@ -208,6 +218,7 @@ skills:
     companion_skills:
       - diagnose
       - repository-technical-analysis
+      - python-contributor
       - python-fastapi-contributor
   - name: repository-technical-analysis
     path: skills/core/repository-technical-analysis

@@ -23,6 +23,8 @@ Use commit history for routine wording, cleanup, and implementation-only changes
 
 ### Changed
 
+- **`python-contributor`** — extracted generic Python contributor workflow from `python-fastapi-contributor`; the FastAPI skill is now a thin overlay that requires `python-contributor` first.
+
 - **`job-search-parallel`** — require portal hunters to fall back to public newest feeds or listing pages when no CLI or API exists, and record every source as covered, partial or blocked in the run artifact. A missing "newest" API is no longer a silent skip.
 
 - **`job-search-parallel`** — discover recently funded companies via FinSMEs, delegate careers-page and LinkedIn searches with a shared hunter prompt and a 20-company run budget, and select candidates before detail fetches. Retain profile scoring, company leads, and access gaps.

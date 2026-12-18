@@ -113,7 +113,7 @@ Common pairings:
 
 - `repository-technical-analysis` for broader investigation framing (step 3: **`LITERAL-CODE-SEARCH.md`**)
 - repository-specific overlay skills for local commands and validation
-- contributor skills such as `python-fastapi-contributor` after root cause is clear
+- contributor skills such as `python-contributor` or `python-fastapi-contributor` after root cause is clear
 
 ## Safety Notes
 

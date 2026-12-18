@@ -22,7 +22,7 @@ For one implementation scope with low risk, approve the lead design directly; sk
 ## Inputs
 
 - Task statement (required).
-- Optional: repo contributor skill to hand developers (`<project>-contributor`, `python-fastapi-contributor`, …), max fix rounds (default 2).
+- Optional: repo contributor skill to hand developers (`<project>-contributor`, `python-contributor`, `python-fastapi-contributor`, …), max fix rounds (default 2).
 
 ## First Read
 

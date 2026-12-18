@@ -153,8 +153,8 @@ Literal search for the **current directory tree** is portable policy in synced *
 | **Investigation hub** (`repository-technical-analysis`) | Yes — owner | Workflow step 3 holds the full procedure. No manifest `companion_skills` entry for search. |
 | **Investigation overlay** (`<project>-technical-analysis`, …) | Inherit | Load `repository-technical-analysis`; one line in **First Read** pointing to RTA step 3 / **`LITERAL-CODE-SEARCH.md`**. Do not duplicate the full search workflow. |
 | **Debugging** (`diagnose`) | Inherit + pointer | **First Read** one-liner to **`LITERAL-CODE-SEARCH.md`**; manifest pairs **`repository-technical-analysis`**. |
-| **Implementation / contributor** (`python-fastapi-contributor`, `<project>-contributor`, …) | Pointer only | **First Read** one-liner to **`LITERAL-CODE-SEARCH.md`**. Repo overlays inherit via parent contributor or RTA — no extra search prose. |
-| **TDD** (`tdd`) | Pointer only | **First Read** one-liner; manifest chains through `python-fastapi-contributor` or `repository-technical-analysis`. |
+| **Implementation / contributor** (`python-contributor`, `python-fastapi-contributor`, `<project>-contributor`, …) | Pointer only | **First Read** one-liner to **`LITERAL-CODE-SEARCH.md`**. Repo overlays inherit via parent contributor or RTA — no extra search prose. |
+| **TDD** (`tdd`) | Pointer only | **First Read** one-liner; manifest chains through `python-contributor`, `python-fastapi-contributor`, or `repository-technical-analysis`. |
 | **Branch review / rebase** (`branch-change-reviewer`, `git-rebase-conflict-resolver`) | Pointer only | When diff alone is insufficient (call sites, rename fallout, conflict intent). |
 | **Comment-analysis workflow** (`github-pr-comment-analysis`, `gitlab-mr-comment-analysis`, …) | Inherit | Transport + grouping here; fixes use contributor / RTA chains that already carry literal search policy. |
 | **Planning / meta** (`plan-issues`, `learn-daily`, `multi-spawn-agent`) | No | No routine codebase literal search. |

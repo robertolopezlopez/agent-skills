@@ -208,7 +208,7 @@ Templates: **`templates/atlassian.env.example`**, **`templates/circleci.env.exam
 
 ## Contributor design principles
 
-Contributor skills (`python-fastapi-contributor`, `<project>-contributor`, repo overlays, …) treat **testability** as a primary objective:
+Contributor skills (`python-contributor`, `python-fastapi-contributor`, `<project>-contributor`, repo overlays, …) treat **testability** as a primary objective:
 
 - **Dependency injection** — pass collaborators (HTTP clients, clocks, stores, config) via constructors, parameters, or framework hooks (`Depends`, factory args). Avoid reaching for module singletons inside business logic.
 - **No hidden globals** — avoid module-level mutable state, import-time side effects, and ambient `process.env` / `os.environ` reads deep in logic. Centralize config at the composition root and inject it.

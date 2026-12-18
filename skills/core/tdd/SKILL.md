@@ -113,7 +113,7 @@ Common pairings:
 
 - `diagnose` to isolate a bug before driving the fix through tests
 - `repository-technical-analysis` when broader investigation is still needed
-- `python-fastapi-contributor` for Python or FastAPI structure, commands, and validation
+- `python-contributor` for Python structure, commands, and validation, plus `python-fastapi-contributor` for FastAPI specifics
 - repository-specific contributor overlays for local conventions layered on the generic contributors above
 
 ## Safety Notes

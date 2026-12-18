@@ -317,7 +317,7 @@ for raw in "${targets[@]}"; do
     github-pr-comment-analysis|github-issue-triage) group=github ;;
     gitlab-mr-comment-analysis) group=gitlab ;;
     repository-technical-analysis|diagnose) continue ;;
-    python-fastapi-contributor|tdd) continue ;;
+    python-contributor|python-fastapi-contributor|tdd) continue ;;
   esac
   case " $seen " in
     *" $group "*) continue ;;

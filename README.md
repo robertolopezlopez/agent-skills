@@ -12,7 +12,8 @@ Custom agent skills tracked in git. They install to **Codex** (`~/.codex/skills`
 - `skills/core/github-issue-triage/`: maintainer-facing GitHub issue triage overlay on **`GITHUB-ACCESS.md`**
 - `skills/core/plan-issues/`: planning decomposition skill for turning scoped changes into dependency-aware vertical slices
 - `skills/core/tdd/`: generic test-first implementation workflow using small vertical slices and red-green-refactor
-- `skills/core/python-fastapi-contributor/`: reusable contributor workflow for Python and FastAPI repositories
+- `skills/core/python-contributor/`: reusable contributor workflow for Python repositories
+- `skills/core/python-fastapi-contributor/`: thin FastAPI overlay on `python-contributor`
 - `skills/core/repository-technical-analysis/`: reusable investigation-first workflow for code repositories
 - `skills/core/gitlab/`: generic GitLab merge request fetch and discussion-inspection workflow
 - `skills/core/gitlab-mr-comment-analysis/`: reusable GitLab merge request comment-analysis workflow for any GitLab repository
@@ -193,7 +194,7 @@ Install and run these **in the repository under investigation**. Use overlay ski
 
 | Stack | Typical CLIs | Overlay skills |
 |-------|----------------|----------------|
-| **Python / FastAPI** (generic) | **pytest**, repo lint/format targets | `python-fastapi-contributor` + `repository-technical-analysis` |
+| **Python / FastAPI** (generic) | **pytest**, repo lint/format targets | `python-contributor` + `python-fastapi-contributor` (FastAPI overlay) + `repository-technical-analysis` |
 
 Contributor and **tdd** skills have no transport auth — run **`check_skill_prereqs.sh`** in the target repo for project-specific test runners.
 
