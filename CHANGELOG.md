@@ -23,6 +23,8 @@ Use commit history for routine wording, cleanup, and implementation-only changes
 
 ### Changed
 
+- **`job-search-parallel`** — add a persistent Deferred section for user-deferred roles between Top-N overviews and Excluded; deferred roles stay out of the ranked table and Top-N overviews across runs until reinstated or removed.
+
 - **`python-contributor`** — extracted generic Python contributor workflow from `python-fastapi-contributor`; the FastAPI skill is now a thin overlay that requires `python-contributor` first.
 
 - **`job-search-parallel`** — require portal hunters to fall back to public newest feeds or listing pages when no CLI or API exists, and record every source as covered, partial or blocked in the run artifact. A missing "newest" API is no longer a silent skip.
