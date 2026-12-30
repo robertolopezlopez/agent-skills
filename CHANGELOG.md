@@ -4,6 +4,8 @@
 
 ### Breaking
 
+- **`cv-tailor-cleanup` renamed to `cv-tailor-emphasis`** — the audit now covers both cutting or summarizing low-relevance content and highlighting or elaborating the strongest evidence. Update installed copies and remove the old skill directory.
+
 - **Private skill split** — Project-specific overlay skills and personal transport skills moved to a separate private repository with full history. The public repository keeps generic skills and tooling. Install the private pack with `AGENT_SKILLS_EXTRA_MANIFESTS`; project-specific policy documents and routing rules moved with it.
 
 - Added **`scripts/sync_codex_rules.sh`** and `templates/codex/rules/*.md` to maintain always-on Codex guidance as managed blocks in the global `AGENTS.md`, with selective sync, dry-run, personal-content preservation, bootstrap integration, tests, and post-commit refresh parity with Cursor rules.
@@ -35,7 +37,7 @@ Use commit history for routine wording, cleanup, and implementation-only changes
 
 - **`go-contributor`** — add a generic Go contributor skill: repo-aware commands, narrow package tests, `go vet`/`gofmt`, injectable design, and MR summaries.
 
-- **`cv-tailor-cleanup`** — audit a `cv-tailor` CV read-only, rank sections, bullets, skills and projects to cut or summarize with evidence cost, and apply only the user's numbered selection through the `cv-tailor` writer.
+- **`cv-tailor-emphasis`** — audit a `cv-tailor` CV read-only, cut or summarize low-relevance content and highlight or elaborate the strongest evidence, with source-grounded proposals and numbered user selection through the `cv-tailor` writer.
 
 - **`cv-tailor`** — tailor source-grounded CVs in the candidate's voice, build and inspect PDFs, and provide patches when repository writes are blocked. Read a `STYLE.md` beside the base CV for voice rules, banned patterns and exemplars; an optional `scripts/style-metrics.py` drift report is advisory, never a gate.
 
